@@ -101,6 +101,8 @@
   /* ---------- flow ---------- */
   // ?choose opens the station login even on a device already connected to a station
   let chooseStation = new URLSearchParams(location.search).has('choose');
+  // forget the saved station right away, so the choice survives the Microsoft sign-in redirect
+  if (chooseStation) { lsDel('lb_kiosk'); session = null; }
   const needsLogin = () => chooseStation || !session || (linkStation && linkStation !== session.station.id);
   function go(s) { step = s; $('kMain').onclick = null; render(); armIdle(); }
   function armIdle() { clearTimeout(idleT); if (step !== 'start' && step !== 'thanks' && step !== 'login') idleT = setTimeout(reset, 60000); }
