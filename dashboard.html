@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="manifest-dashboard.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#5B2D12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="דשבורד LEE BAR">
 <style>
   :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
   html,body{height:auto}
@@ -42,6 +47,7 @@
       <div class="custom" id="customBox" hidden><label for="dFrom">מ-</label><input type="date" id="dFrom"><label for="dTo">עד</label><input type="date" id="dTo"></div>
       <button class="btn" id="csvBtn">ייצוא CSV</button>
       <span class="d-meta" id="whoami" dir="ltr"></span>
+      <button class="btn acc" id="installBtn" hidden>התקנה כאפליקציה</button>
       <button class="btn" id="logout">יציאה</button>
     </div>
   </header>
@@ -58,5 +64,6 @@
 <script src="assets/common.js"></script>
 <script src="assets/store.js"></script>
 <script src="assets/dashboard.js"></script>
+<script src="assets/install.js"></script>
 </body>
 </html>

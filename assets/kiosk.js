@@ -144,7 +144,9 @@
         <form class="login" id="lgForm"><label for="lgSt">${t.stLabel}<select id="lgSt">${stations.map(x => `<option value="${esc(x.id)}"${x.id === pre ? ' selected' : ''}>${esc(x.name)}</option>`).join('') || '<option value="">…</option>'}</select></label>
         <label for="lgPin">${t.code}<input id="lgPin" type="password" maxlength="6" autocomplete="off" autocapitalize="off"></label>
         <div class="err" id="lgErr" role="alert"></div>
-        <button class="primary" type="submit" id="lgBtn">${t.loginBtn}</button></form>`;
+        <button class="primary" type="submit" id="lgBtn">${t.loginBtn}</button>
+        <button class="ghost" type="button" id="installBtn" hidden>התקנה כאפליקציה במסך מלא</button></form>`;
+      if (window.LB_INSTALL) window.LB_INSTALL.refresh();
       $('lgForm').onsubmit = async e => {
         e.preventDefault();
         const st = stations.find(x => x.id === $('lgSt').value);
