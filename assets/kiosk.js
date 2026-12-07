@@ -99,7 +99,9 @@
   $('lEn').onclick = () => setLang('en'); $('lHe').onclick = () => setLang('he');
 
   /* ---------- flow ---------- */
-  const needsLogin = () => !session || (linkStation && linkStation !== session.station.id);
+  // ?choose opens the station login even on a device already connected to a station
+  let chooseStation = new URLSearchParams(location.search).has('choose');
+  const needsLogin = () => chooseStation || !session || (linkStation && linkStation !== session.station.id);
   function go(s) { step = s; $('kMain').onclick = null; render(); armIdle(); }
   function armIdle() { clearTimeout(idleT); if (step !== 'start' && step !== 'thanks' && step !== 'login') idleT = setTimeout(reset, 60000); }
   function reset() { ans = {}; go(needsLogin() ? 'login' : 'start'); }
@@ -154,6 +156,7 @@
         if (!st || !code || code !== stCode(st.name)) { $('lgErr').textContent = t.wrong; $('lgPin').value = ''; return; }
         session = { station: st }; lsSet('lb_kiosk', session);
         try { sessionStorage.removeItem('lb_link_station'); } catch (e) {}
+        chooseStation = false;
         if (location.search) history.replaceState(null, '', location.pathname);
         paintStation(); flushOutbox(); go('start');
       };
